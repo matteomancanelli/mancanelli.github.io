@@ -5,12 +5,9 @@ classes: wide
 
 {{ content }}
 
-{% assign acks = site.acks | sort: "year" | reverse %}
+{% assign awards = site.awards | sort: "sort_key" | reverse %}
 <h2>Honors and Awards</h2>
-{% for elem in acks %}
-<div class="ackitem">
-    <div class="ackname"><strong>{{ elem.name }}</strong>{% if elem.note %} ({{ elem.note }}){% endif %}</div>
-    <div class="ackinfo">{{ elem.info }} &#xB7; {{ elem.year }}</div>
-    <!-- <div class="ackyear">{{ elem.year }}</div> -->
-</div>
+{% for elem in awards %}
+{% assign uid = forloop.index | prepend: "award-" %}
+{% include cv-entry.html entry=elem uid=uid italic_values=true %}
 {% endfor %}

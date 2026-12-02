@@ -45,7 +45,10 @@ classes: wide
 
 </div>
 
-<p class="pub-note">Note: in some papers, authors are listed in alphabetical order.</p>
+{% comment %} Hidden for now: remove the comment tags to show the note again (styles are in .pub-note). {% endcomment %}
+{% comment %}
+<p class="pub-note">In some papers, authors are listed in alphabetical order.</p>
+{% endcomment %}
 
 {% assign c_counter = site.publications | where: "type", "conference" | size %}
 {% assign w_counter = site.publications | where: "type", "workshop" | size %}
@@ -54,7 +57,7 @@ classes: wide
 
 {% assign pubByYear = site.publications | sort: "year" | reverse | group_by_exp: 'item', 'item.year' %}
 {% for year in pubByYear %}
-<h2>{{ year.name }}</h2>
+<h2 class="pubyear">{{ year.name }}</h2>
 
 {% comment %} Within each type: month_num descending; blank month_num sorts last. {% endcomment %}
 {% assign year_journals    = year.items | where: "type", "journal"     | sort: "month_num" | reverse %}
@@ -99,7 +102,7 @@ classes: wide
 
   <div class="pubspec">
     <div class="pubtitle"><strong>{{ pub.title }}</strong></div>
-    <div class="pubauthors">{{ pub.authors | replace: "Matteo Mancanelli", "<strong>Matteo Mancanelli</strong>" }}</div>
+    <div class="pubauthors">{{ pub.authors | replace: "Matteo Mancanelli", "<u>Matteo Mancanelli</u>" }}</div>
     <div class="pubinfo"><em>{{ pub.publication }}</em></div>
     <div class="publinks">
       {% if pub.abstract %}

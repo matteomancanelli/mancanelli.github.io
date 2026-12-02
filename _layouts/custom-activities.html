@@ -5,27 +5,12 @@ classes: wide
 
 {{ content }}
 
-{% assign counter = 0 %}
-
-{% comment %} Order: year descending, then month descending within each year (via month_num). {% endcomment %}
-{% assign act = site.talks | sort: "month_num" | sort: "year" | reverse %}
+{% comment %} Order: most recent first (sort_key = "YYYY-MM"). {% endcomment %}
+{% assign act = site.talks | sort: "sort_key" | reverse %}
 <h2>Academic Seminars / Invited Talks</h2>
 {% for elem in act %}
-{% assign counter = counter | plus: 1 %}
-<div class="actitem">
-    <div class="actname"><strong>{{ elem.title }}</strong></div>
-    <div class="actinfo">{{ elem.location }}{% if elem.host %} &#xB7; Host: {{ elem.host }}{% endif %} &#xB7; {{ elem.month }} {{ elem.year }}</div>
-    <!-- <div class="actyear">{{ elem.month }} {{ elem.year }}</div> -->
-    <div class="actlinks">
-        {% if elem.abstract %}
-          [<a><label for="abstract_{{ counter }}">abstract</label></a>]
-        {% endif %}
-        {% if elem.poster %}
-          [<a href="{{ site.url }}/assets/pdf/{{ elem.poster }}" target="_blank" rel="noopener noreferrer">slides</a>]
-        {% endif %}
-        <input type='checkbox' id="abstract_{{ counter }}"><div>{{ elem.abstract }}</div>
-    </div>
-</div>
+{% assign uid = forloop.index | prepend: "talk-" %}
+{% include cv-entry.html entry=elem uid=uid %}
 {% endfor %}
 
 <h2>Service</h2>

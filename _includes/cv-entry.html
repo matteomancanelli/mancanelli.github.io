@@ -1,0 +1,42 @@
+{% comment %}
+  One entry for Current Activity, Research Visits, Honors and Awards, and
+  Academic Seminars / Invited Talks. Every line is generated only if the
+  corresponding field exists.
+
+  Usage: {% include cv-entry.html entry=elem uid="talk-1" %}
+  Optional: italic_values=true shows the values of the detail lines in italics.
+
+  Fields (front matter of the entry):
+    title        line 1, bold, no link
+    note         optional, shown in parentheses after the title (not bold)
+    institution  line 2: institution or venue (omit if already in the title)
+    location     line 2: "City, Country"
+    period       line 2, always last: "Month Year", "Month – Month Year" or "Year"
+    details      list of {label, value}: one "Label: value" line each
+    abstract     optional text, toggled by an [abstract] link
+    links        list of {label, url}: shown as [label] on the last line
+{% endcomment %}
+{% assign e = include.entry %}
+<div class="cvitem">
+  <div class="cvtitle"><strong>{{ e.title }}</strong>{% if e.note %} ({{ e.note }}){% endif %}</div>
+
+  {% assign sep = "" %}
+  {% capture meta %}{% if e.institution %}{{ e.institution }}{% assign sep = " &#xB7; " %}{% endif %}{% if e.location %}{{ sep }}<span class="nobr">{{ e.location }}</span>{% assign sep = " &#xB7; " %}{% endif %}{% if e.period %}{{ sep }}<span class="nobr">{{ e.period }}</span>{% endif %}{% endcapture %}
+  {% assign meta = meta | strip %}
+  {% if meta != "" %}<div class="cvinfo">{{ meta }}</div>{% endif %}
+
+  {% for d in e.details %}
+  <div class="cvdetail">{{ d.label }}: {% if include.italic_values %}<em>{{ d.value }}</em>{% else %}{{ d.value }}{% endif %}</div>
+  {% endfor %}
+
+  {% if e.abstract or e.links %}
+  <div class="cvlinks">
+    {% if e.abstract %}[<a><label for="abstract_{{ include.uid }}">abstract</label></a>]{% endif %}
+    {% for l in e.links %}
+      {% if l.url contains "://" %}{% assign href = l.url %}{% else %}{% assign href = l.url | relative_url %}{% endif %}
+      [<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>]
+    {% endfor %}
+    {% if e.abstract %}<input type="checkbox" id="abstract_{{ include.uid }}"><div>{{ e.abstract }}</div>{% endif %}
+  </div>
+  {% endif %}
+</div>

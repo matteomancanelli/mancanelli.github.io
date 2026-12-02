@@ -356,9 +356,18 @@ collections:
   talks:
     output: false
     permalink: /:collection/:title
-  acks:
+  awards:
     output: false
     permalink: /:collection/:title
   reviews:
+    output: false
+    permalink: /:collection/:title
+  current:
+    output: false
+    permalink: /:collection/:title
+  visits:
+    output: false
+    permalink: /:collection/:title
+  education:
     output: false
     permalink: /:collection/:title

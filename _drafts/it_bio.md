@@ -1,5 +1,5 @@
 ---
-layout: custom-acks
+layout: custom-awards
 title: Biografia
 toc: false
 permalink: /it/bio

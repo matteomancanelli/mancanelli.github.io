@@ -30,7 +30,7 @@ I expect to defend my thesis in May 2027, and **I am currently looking for postd
 - **Jul 2026** — I presented *Reactive Synthesis for Golog Specifications in the Propositional Situation Calculus* at KR 2026 (FLoC 2026, Lisbon), together with two workshop papers at THEMA and SKILLED-LLMs.
 - **Jun 2026** — I gave a seminar on abstraction and synthesis of high-level programs at the University of Liverpool, hosted by Shufang Zhu.
 - **Jun 2026** — Our paper *Neuro-Symbolic Predictive Process Monitoring* was published in *Information Systems*.
-- **Apr 2026** — I started a visiting period at City St George's, University of London, working with Artur d'Avila Garcez and Antonio Di Stasio.
+- **Apr 2026** — I started a visiting period at City St George's, University of London (UK), working with Antonio Di Stasio and Artur d'Avila Garcez.
 - **Jan 2026** — I gave a seminar on symbolic and neuro-symbolic AI at Sun Yat-sen University (Guangzhou, China), hosted by Yongmei Liu.
 - **Jan 2026** — I presented *Strategic Reasoning over Golog Programs in the Nondeterministic Situation Calculus* at AAAI 2026 in Singapore.
 
