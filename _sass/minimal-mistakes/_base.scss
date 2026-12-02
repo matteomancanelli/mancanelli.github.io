@@ -373,6 +373,10 @@ input[type="submit"],
     background: #196ca3;
   }
 
+  .workshop {
+    background: #3a9d5d;
+  }
+
   .journal {
     background: #c32b72;
   }
@@ -387,6 +391,7 @@ input[type="submit"],
 }
 
 .pubbox .conference_tooltip,
+.pubbox .workshop_tooltip,
 .pubbox .journal_tooltip,
 .pubbox .preprint_tooltip {
   font-size: $type-size-6;
@@ -403,6 +408,7 @@ input[type="submit"],
 }
 
 .pubbox:hover .conference_tooltip,
+.pubbox:hover .workshop_tooltip,
 .pubbox:hover .journal_tooltip,
 .pubbox:hover .preprint_tooltip {
   visibility: visible;
@@ -411,6 +417,12 @@ input[type="submit"],
 
 .pubspec {
   margin-left: 0.4em;
+}
+
+.pub-note {
+  font-size: $type-size-6;
+  color: $gray;
+  margin-top: 0.5em;
 }
 
 span.nobr {
@@ -508,6 +520,12 @@ a {
     margin-top: 0.5em;
     margin-bottom: 0.5em;
     padding: 0.5em 2.5em 0.5em 0.5em;
+  }
+
+  // BibTeX is stored as plain text: keep its line breaks and indentation so
+  // that what is copied is valid ASCII BibTeX.
+  input + div.bibtex {
+    white-space: pre-wrap;
   }
 
   label {

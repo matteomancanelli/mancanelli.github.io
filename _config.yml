@@ -119,13 +119,16 @@ analytics:
 author:
   name             : "Matteo Mancanelli"
   avatar           : "/assets/images/bio-photo.jpg"
-  bio              : "PhD candidate in the Italian National PhD<br/>in AI at Sapienza University of Rome"
+  bio              : "PhD candidate in the Italian National PhD<br/>in AI at Sapienza University of Rome<br/>Expected defense: May 2027"
   location         : 
   email            : 
   links:
     - label: "Email"
       icon: "far fa-fw fa-envelope"
       url: "mailto:mancanelli@diag.uniroma1.it"
+    - label: "CV"
+      icon: "ai ai-fw ai-cv"
+      url: "/assets/pdf/CV.pdf"
     - label: "ORCID"
       icon: "ai ai-fw ai-orcid"
       url: "https://orcid.org/0009-0004-9547-7115"

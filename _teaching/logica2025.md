@@ -5,7 +5,7 @@ role: "Teaching Assistant"
 credits: 6
 taught_in: "Italian"
 degree: "Bachelor's degree in Philosophy and Artificial Intelligence"
-university: "University of Rome La Sapienza"
+university: "Sapienza University of Rome"
 year: 2025
 website:
 code:

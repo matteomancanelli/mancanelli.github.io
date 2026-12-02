@@ -32,3 +32,6 @@ _site
 .agents
 .claude
 .github
+
+lab*/
+docs*/

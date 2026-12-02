@@ -2,6 +2,7 @@
 layout: default
 title: 'From Abstract Plans to Concrete Strategies: Synthesizing Controllers in Nondeterministic Domains via Situation Calculus and Golog'
 location: City St George's, University of London (London, UK)
+host: Antonio Di Stasio
 month: April
 month_num: 4
 year: 2025

@@ -2,6 +2,7 @@
 layout: default
 title: 'Selected Topics in Symbolic and Neuro-Symbolic AI - Research Seminar'
 location: Sun Yat-sen University (Guangzhou, Guangdong, China)
+host: Yongmei Liu
 month: January
 month_num: 1
 year: 2026

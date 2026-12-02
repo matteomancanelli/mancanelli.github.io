@@ -19,10 +19,19 @@ classes: wide
   <div class="legend-item">
     <div class="pubbox">
       <img class="conference" alt="" src="/assets/images/little_box_15.png"/>
-      <div class="conference_tooltip">Conference and Workshop Papers</div>
+      <div class="conference_tooltip">Conference Papers</div>
     </div>
     <div class="pubnumber">[cX]</div>
-    <div class="pubspec legend-text">Conference and Workshop Papers</div>
+    <div class="pubspec legend-text">Conference Papers</div>
+  </div>
+
+  <div class="legend-item">
+    <div class="pubbox">
+      <img class="workshop" alt="" src="/assets/images/little_box_15.png"/>
+      <div class="workshop_tooltip">Workshop Papers</div>
+    </div>
+    <div class="pubnumber">[wX]</div>
+    <div class="pubspec legend-text">Workshop Papers</div>
   </div>
 
   <div class="legend-item">
@@ -36,7 +45,10 @@ classes: wide
 
 </div>
 
+<p class="pub-note">Note: in some papers, authors are listed in alphabetical order.</p>
+
 {% assign c_counter = site.publications | where: "type", "conference" | size %}
+{% assign w_counter = site.publications | where: "type", "workshop" | size %}
 {% assign j_counter = site.publications | where: "type", "journal" | size %}
 {% assign i_counter = site.publications | where: "type", "preprint" | size %}
 
@@ -47,9 +59,10 @@ classes: wide
 {% comment %} Within each type: month_num descending; blank month_num sorts last. {% endcomment %}
 {% assign year_journals    = year.items | where: "type", "journal"     | sort: "month_num" | reverse %}
 {% assign year_conferences = year.items | where: "type", "conference"  | sort: "month_num" | reverse %}
+{% assign year_workshops   = year.items | where: "type", "workshop"    | sort: "month_num" | reverse %}
 {% assign year_preprints   = year.items | where: "type", "preprint"    | sort: "month_num" | reverse %}
 
-{% assign ordered_items = year_journals | concat: year_conferences | concat: year_preprints %}
+{% assign ordered_items = year_journals | concat: year_conferences | concat: year_workshops | concat: year_preprints %}
 
 {% for pub in ordered_items %}
 <div class="pubitem">
@@ -57,7 +70,8 @@ classes: wide
     <div class="pubtype">
       <div class="pubbox">
         <img class="{{ pub.type }}" alt="" src="/assets/images/little_box_15.png"/>
-        {% if pub.type == "conference" %}<div class="conference_tooltip">Conference and Workshop Papers</div>{% endif %}
+        {% if pub.type == "conference" %}<div class="conference_tooltip">Conference Papers</div>{% endif %}
+        {% if pub.type == "workshop" %}<div class="workshop_tooltip">Workshop Papers</div>{% endif %}
         {% if pub.type == "journal" %}<div class="journal_tooltip">Journal Papers</div>{% endif %}
         {% if pub.type == "preprint" %}<div class="preprint_tooltip">Preprint</div>{% endif %}
       </div>
@@ -65,6 +79,10 @@ classes: wide
       {% if pub.type == "conference" %}
         {% assign counter = c_counter | prepend: 'c' %}
         {% assign c_counter = c_counter | minus: 1 %}
+      {% endif %}
+      {% if pub.type == "workshop" %}
+        {% assign counter = w_counter | prepend: 'w' %}
+        {% assign w_counter = w_counter | minus: 1 %}
       {% endif %}
       {% if pub.type == "journal" %}
         {% assign counter = j_counter | prepend: 'j' %}
@@ -81,7 +99,7 @@ classes: wide
 
   <div class="pubspec">
     <div class="pubtitle"><strong>{{ pub.title }}</strong></div>
-    <div class="pubauthors">{{ pub.authors }}</div>
+    <div class="pubauthors">{{ pub.authors | replace: "Matteo Mancanelli", "<strong>Matteo Mancanelli</strong>" }}</div>
     <div class="pubinfo"><em>{{ pub.publication }}</em></div>
     <div class="publinks">
       {% if pub.abstract %}
@@ -110,7 +128,7 @@ classes: wide
       {% endif %}
 
       <input type='checkbox' id="abstract_{{ counter }}"><div>{{ pub.abstract }}</div>
-      <input type='checkbox' id="bibtex_{{ counter }}"><div>{{ pub.bibtex }}</div>
+      <input type='checkbox' id="bibtex_{{ counter }}"><div class="bibtex">{{ pub.bibtex | strip | escape }}</div>
     </div>
   </div>
 </div>

@@ -14,7 +14,7 @@ classes: wide
 {% assign counter = counter | plus: 1 %}
 <div class="actitem">
     <div class="actname"><strong>{{ elem.title }}</strong></div>
-    <div class="actinfo">{{ elem.location }} &#xB7; {{ elem.month }} {{ elem.year }}</div>
+    <div class="actinfo">{{ elem.location }}{% if elem.host %} &#xB7; Host: {{ elem.host }}{% endif %} &#xB7; {{ elem.month }} {{ elem.year }}</div>
     <!-- <div class="actyear">{{ elem.month }} {{ elem.year }}</div> -->
     <div class="actlinks">
         {% if elem.abstract %}

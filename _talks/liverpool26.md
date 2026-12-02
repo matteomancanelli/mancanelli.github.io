@@ -2,6 +2,7 @@
 layout: default
 title: 'Reasoning at the Right Level: Abstraction and Synthesis of High-Level Programs'
 location: University of Liverpool (Liverpool, UK)
+host: Shufang Zhu
 month: June
 month_num: 6
 year: 2026

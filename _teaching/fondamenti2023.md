@@ -1,11 +1,11 @@
 ---
 layout: default
-course: "Algorithms and Data Structure (part of Fundamentals of Computer Science II)"
+course: "Algorithms and Data Structures (part of Fundamentals of Computer Science II)"
 role: "Teaching Assistant"
 credits: 6
 taught_in: "Italian"
 degree: "Bachelor's degree in Computer and System Engineering"
-university: "University of Rome La Sapienza"
+university: "Sapienza University of Rome"
 year: 2023
 website:
 code: https://github.com/mancanelli/Fondamenti-di-Informatica-2
