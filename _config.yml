@@ -217,6 +217,7 @@ exclude:
   - tmp
   - /docs # ignore Minimal Mistakes /docs
   - /test # ignore Minimal Mistakes /test
+  - Matteo_Mancanelli_CV # LaTeX source of the CV: only the compiled assets/pdf/CV.pdf is published
 keep_files:
   - .git
   - .svn
